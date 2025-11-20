@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Temperature Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌡️ IoT Temperature Monitoring</h1>
+            <p>Monitoring Suhu Real-time dari ESP32 + DS18B20</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Suhu Saat Ini</h2>
+                    <span id="lastUpdate">Memuat...</span>
+                </div>
+                <div class="temperature-display">
+                    <div id="temperatureValue" class="temp-value">--</div>
+                    <div class="temp-unit">°C</div>
+                </div>
+                <div class="status" id="status">Menghubungkan ke device...</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Riwayat Suhu</h2>
+                </div>
+                <canvas id="temperatureChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="info">
+            <div class="info-item">
+                <span>Device:</span>
+                <span>ESP32 + DS18B20</span>
+            </div>
+            <div class="info-item">
+                <span>Update:</span>
+                <span id="updateInterval">30 detik</span>
+            </div>
+            <div class="info-item">
+                <span>Status:</span>
+                <span id="connectionStatus">Online</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
